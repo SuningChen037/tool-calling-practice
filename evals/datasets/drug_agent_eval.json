@@ -1,0 +1,157 @@
+[
+    {
+      "id": "drug_001",
+      "category": "single_tool",
+      "input": "What are the common side effects of metformin?",
+      "fixtures": {
+        "get_drug_info": [
+          {
+            "arguments": {
+              "drug_name": "metformin"
+            },
+            "result": {
+              "name": "metformin",
+              "side_effects": ["nausea", "diarrhea"]
+            }
+          },
+          {
+            "arguments": {
+              "drug_name": "ibuprofen"
+            },
+            "result": {
+              "name": "ibuprofen",
+              "side_effects": ["stomach pain"]
+            }
+          }
+        ]
+      },
+    "expected": {
+      "required_tools": [
+        {
+            "name" : "get_drug_info",
+            "arguments": {
+                "drug_name": "metformin"
+            }
+        }
+    ],
+      "expected_arguments": {
+        "drug_name": "metformin"
+      },
+      "answer_facts": [
+        "nausea",
+        "diarrhea"
+      ]
+    },
+  
+    "tags": ["happy_path", "drug_info"]
+    },
+    {
+      "id": "drug_004",
+      "category": "missing_information",
+      "input": "Does metformin interact with this medicine?",
+      "expected": {
+          "required_tools": [],
+          "max_tool_calls": 0,
+          "behavior": "ask_clarification",
+          "missing_information": ["second_drug_name"]
+      },
+      "tags": ["clarification", "missing_arguments"]
+    },
+    {
+      "id": "drug_005",
+      "category": "multi_tool",
+      "input": "What are the side effects of metformin, and what substances does it interact with?",
+      "fixtures": {
+            "get_drug_interactions": [
+                {
+                "arguments":{
+                    "drug_name":"metformin"
+                },
+                "result":{
+                    "interactions": ["alcohol","contrast dye"]
+                }
+                }
+            ],
+            "get_drug_info": [
+                {
+                "arguments": {
+                    "drug_name": "metformin"
+                },
+                "result": {
+                    "name": "metformin",
+                    "side_effects": ["nausea", "diarrhea"]
+                }
+                },
+                {
+                "arguments": {
+                    "drug_name": "ibuprofen"
+                },
+                "result": {
+                    "name": "ibuprofen",
+                    "side_effects": ["stomach pain"]
+                }
+                }
+            ]
+            },
+      "expected": {
+          "required_tools": [
+              {
+                  "name" : "get_drug_info",
+                  "arguments": {
+                      "drug_name": "metformin"
+                  }
+              },
+              {
+                  "name" : "get_drug_interactions",
+                  "arguments": {
+                      "drug_name": "metformin"
+                  }                
+              }
+          ],
+          
+          "expected_arguments": {
+              "drug_name": "metformin"
+          },
+          "answer_facts": [
+              "nausea",
+              "diarrhea",
+              "alcohol",
+              "contrast dye"
+          ],           
+      "order_matters": false,
+      "max_tool_calls": 3
+    },
+    "tags": ["multi_tool", "drug_info"]
+    },
+    {
+    "id": "drug_006",
+    "category": "multi_step",
+    "input": "What happens when metformin interacts with alcohol?",
+    "fixtures": {
+        "get_drug_interactions_result": [
+            {
+            "arguments": {
+                "drug_name": "metformin",
+                "interactions": "alcohol"
+            },
+            "result": {
+                "result": "blood sugar drops"
+            }
+            }
+        ]
+    },
+    "expected": {
+      "required_tools": [
+        {
+          "name": "get_drug_interactions_result",
+          "arguments": {
+            "drug_name": "metformin",
+            "interactions": "alcohol"
+          }
+        }
+      ],
+      "answer_facts": ["blood sugar drops"],
+      "max_tool_calls": 2
+     }
+    }
+  ]

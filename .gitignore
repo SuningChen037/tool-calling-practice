@@ -1,0 +1,21 @@
+
+# Secrets
+.env
+.env.*
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# SQLite database
+*.db
+*.db-wal
+*.db-shm
+
+# macOS
+.DS_Store
