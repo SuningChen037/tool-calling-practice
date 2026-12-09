@@ -27,6 +27,8 @@ jobs:
           pip install pytest
 
       - name: Run tests
+        env:
+          ANTHROPIC_API_KEY: "test-placeholder"
         run: python -m pytest -q
 
       - name: Build Docker image
