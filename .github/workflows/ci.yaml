@@ -33,3 +33,16 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t drug-agent:ci .
+        
+      - name: Start container
+        run: |
+          docker run -d --name drug-agent-ci \
+            -p 8000:8000 \
+            -e ANTHROPIC_API_KEY=test-placeholder \
+            drug-agent:ci
+
+      - name: Smoke test
+        run: |
+          curl --fail --retry 10 \
+            --retry-connrefused --retry-delay 2 \
+            http://localhost:8000/health
