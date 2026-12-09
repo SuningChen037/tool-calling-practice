@@ -33,7 +33,7 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t drug-agent:ci .
-        
+
       - name: Start container
         run: |
           docker run -d --name drug-agent-ci \
@@ -44,5 +44,7 @@ jobs:
       - name: Smoke test
         run: |
           curl --fail --retry 10 \
-            --retry-connrefused --retry-delay 2 \
+            --retry-all-errors \
+            --retry-delay 2 \
+            --max-time 5 \
             http://localhost:8000/health
