@@ -420,13 +420,12 @@ def build_context(session):
 #     "tell me the side effects and interaction of metformin."
 # ))
 
-def execute_tool(tool_name, tool_input):
+def execute_tool(tool_name, tool_input, tool_function):
     start = time.monotonic()
     status = "success"
 
     try:
-        tool_fn = TOOL_REGISTRY[tool_name]
-        return tool_fn(**tool_input)
+        return tool_function(**tool_input)
 
     except Exception:
         status = "error"
@@ -512,7 +511,11 @@ def run_agent(context, tool_registry = None, propagate_tool_exceptions=()):
                     else:
                         seen_tool_call_set.add(signature)
                         try: 
-                            result = execute_tool(tool_name, tool_input )
+                            result = execute_tool(
+                                    tool_name,
+                                    tool_input,
+                                    tool_function=tool_function
+                                )
                         except TypeError as e:
                             result = {
                                 "status": "error",

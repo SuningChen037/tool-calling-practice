@@ -141,7 +141,8 @@ def test_harness_injects_fixtures(monkeypatch):
         return next(responses)
 
     monkeypatch.setattr(main.client.messages, "create", fake_create)
-    # TODO 2: monkeypatch main.client.messages.create
+    # TODO 2: monkeypatch main.client.messages.
+    # create
 
     result = run_drug_agent(test_case)
 

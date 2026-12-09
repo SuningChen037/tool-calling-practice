@@ -42,6 +42,10 @@ def run_drug_agent(test_case: dict) -> dict:
 
     fixture_registry = build_fixture_registry(test_case)
     
+    print(
+    "FIXTURE RESULT:",
+    fixture_registry["get_drug_info"](drug_name="metformin")
+    )
     try:
         result = chat(
             session_id=session_id,

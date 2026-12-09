@@ -1,7 +1,9 @@
 from agent_adapter import drug_agent_adapter
 from persistent_chat import PersistentChatService
 from storage.sqlite_store import SQLiteStore
+import pytest
 
+@pytest.mark.live
 def test_real_agent_integration(tmp_path):
     store = SQLiteStore(str(tmp_path/"test.db"))
     store.create_session("session_001")
